@@ -1,1 +1,14 @@
-<img src="/img/glhf.png">
+<% @todos.each do |todo| %>
+    <ul>
+        <li> 
+            <a href="/todos/<%=todo["id"]%>">
+                <%=todo["name"]%> 
+            </a>
+            <%=todo["description"]%>
+            <% # <form action="/todos/<%=todo["id"]%>/delete" method="post"> %>
+            <% #     <input type="submit" value="Ta bort"> %>
+            <% # </form> %>
+            <% # <a class="edit" href="/todos/<%=todo["id"]%>/edit">Ändra</a> %>
+        </li>     
+    </ul>
+<% end %>
