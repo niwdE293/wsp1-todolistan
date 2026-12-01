@@ -34,13 +34,11 @@ class App < Sinatra::Base
         erb(:'todos/show')
     end
 
-    
-
     post '/todos' do
         ap params
         todo_name = params["todo_name"]
         todo_description = params["todo_description"]
-        db.execute('INSERT INTO products (name, description) VALUES (?, ?)', [todo_name, todo_description])
+        db.execute('INSERT INTO todos (name, description) VALUES (?, ?)', [todo_name, todo_description])
         redirect("/todos")
     end
 end
